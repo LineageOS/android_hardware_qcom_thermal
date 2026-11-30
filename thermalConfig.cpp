@@ -48,8 +48,8 @@ namespace thermal {
 
 	std::vector<std::string> cpu_sensors_bengal =
 	{
-		"cpuss-0",
-		"cpuss-1",
+		"cpuss-2",
+		"cpuss-2",
 		"cpuss-2",
 		"cpuss-2",
 		"cpu-1-0",
@@ -95,6 +95,16 @@ namespace thermal {
 			true,
 		},
 		{
+			TemperatureType::BCL_VOLTAGE,
+			{ "vbat" },
+			"vbat",
+			{
+			[SEVERE] = 3000,
+			[SHUTDOWN] = 2800,
+			},
+			false,
+		},
+		{
 			TemperatureType::BCL_CURRENT,
 			{ "pmi632-ibat-lvl0" },
 			"ibat",
@@ -103,6 +113,62 @@ namespace thermal {
 			[SHUTDOWN] = 4200,
 			},
 			true,
+			true,
+		},
+		{
+			TemperatureType::BCL_PERCENTAGE,
+			{ "socd" },
+			"socd",
+			{
+			[SEVERE] = 90,
+			[SHUTDOWN] = 99,
+			},
+			true,
+		},
+	};
+
+	std::vector<std::string> cpu_sensors_scuba =
+	{
+		"cpuss-0",
+		"cpuss-1",
+		"cpuss-0",
+		"cpuss-1",
+	};
+
+	std::vector<struct target_therm_cfg> sensor_cfg_scuba =
+	{
+		{
+			TemperatureType::CPU,
+			cpu_sensors_scuba,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpu" },
+			"GPU",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::SKIN,
+			{ "quiet-therm" },
+			"skin",
+			{
+			[LIGHT] = 36500,
+			[MODERATE] = 40000,
+			[SEVERE] = 46500,
+			[CRITICAL] = 50000,
+			[EMERGENCY] = 55000,
+			[SHUTDOWN] = 95000,
+			},
 			true,
 		},
 		{
@@ -710,7 +776,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpuss-0-usr" },
+			{ "gpuss-0" },
 			"GPU0",
 			{
 			[SEVERE] = 95000,
@@ -720,7 +786,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::GPU,
-			{ "gpuss-1-usr" },
+			{ "gpuss-1" },
 			"GPU1",
 			{
 			[SEVERE] = 95000,
@@ -741,7 +807,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::NPU,
-			{ "nspss-0-usr" },
+			{ "nspss-0" },
 			"nsp0",
 			{
 			[SEVERE] = 95000,
@@ -751,7 +817,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::NPU,
-			{ "nspss-1-usr" },
+			{ "nspss-1" },
 			"nsp1",
 			{
 			[SEVERE] = 95000,
@@ -761,7 +827,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::NPU,
-			{ "nspss-2-usr" },
+			{ "nspss-2" },
 			"nsp2",
 			{
 			[SEVERE] = 95000,
@@ -774,7 +840,7 @@ namespace thermal {
 	std::vector<struct target_therm_cfg>  lahaina_specific = {
 		{
 			TemperatureType::SKIN,
-			{ "xo-therm-usr" },
+			{ "xo-therm" },
 			"skin",
 			{
 			[LIGHT] = 36500,
@@ -2272,83 +2338,6 @@ namespace thermal {
 		},
 	};
 
-	std::vector<std::string> cpu_sensors_ravelin =
-	{
-		"cpu-0-0",
-		"cpu-0-1",
-		"cpu-0-2",
-		"cpu-0-3",
-		"cpu-0-4",
-		"cpu-0-5",
-		"cpu-1-0",
-		"cpu-1-2",
-	};
-
-	std::vector<struct target_therm_cfg>  ravelin_common = {
-		{
-			TemperatureType::CPU,
-			cpu_sensors_ravelin,
-			"",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::GPU,
-			{ "gpuss" },
-			"GPU",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::SKIN,
-			{ "sys-therm-1" },
-			"skin",
-			{
-			[LIGHT] = 50000,
-			[MODERATE] = 52000,
-			[SEVERE] = 55000,
-			[CRITICAL] = 60000,
-			[EMERGENCY] = 65000,
-			[SHUTDOWN] = 95000,
-			},
-			true,
-		},
-	};
-
-	std::vector<struct target_therm_cfg>  ravelin_specific_qrd = {
-		{
-			TemperatureType::BCL_CURRENT,
-			{ "pmi632-ibat-lvl0" },
-			"ibat",
-			{
-			[SEVERE] = 6000,
-			[SHUTDOWN] = 7500,
-			},
-			true,
-			true,
-		},
-	};
-
-	std::vector<struct target_therm_cfg>  ravelin_specific_idp = {
-		{
-			TemperatureType::BCL_CURRENT,
-			{ "pm7250b-ibat-lvl0" },
-			"ibat",
-			{
-			[SEVERE] = 6000,
-			[SHUTDOWN] = 7500,
-			},
-			true,
-			true,
-		},
-	};
-
 	std::vector<std::string> cpu_sensors_tuna = {
 		"cpu-0-0-0",
 		"cpu-0-1-0",
@@ -2997,97 +2986,6 @@ namespace thermal {
 		{
 			TemperatureType::SKIN,
 			{ "sys-therm-0" },
-			"skin",
-			{
-			[LIGHT] = 36500,
-			[MODERATE] = 40000,
-			[SEVERE] = 60000,
-			[CRITICAL] = 65000,
-			[EMERGENCY] = 70000,
-			[SHUTDOWN] = 95000,
-			},
-			true,
-		},
-	};
-
-	std::vector<std::string> cpu_sensors_seraph = {
-		"cpu-0-0",
-		"cpu-0-1",
-		"cpu-1-0",
-		"cpu-1-1",
-		"cpu-0-0",
-		"cpu-0-1",
-		"cpu-1-0",
-		"cpu-1-1",
-	};
-
-	std::vector<struct target_therm_cfg> seraph_common = {
-		{
-			TemperatureType::CPU,
-			cpu_sensors_seraph,
-			"",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::GPU,
-			{ "gpu-0" },
-			"GPU0",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::GPU,
-			{ "gpu-1" },
-			"GPU1",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
-			{ "nspvxu-0" },
-			"nsp0",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
-			{ "nspvxu-1" },
-			"nsp1",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
-			{ "nspmxu" },
-			"nsp2",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-	};
-
-	std::vector<struct target_therm_cfg>  seraph_specific = {
-		{
-			TemperatureType::SKIN,
-			{ "sys-therm-1" },
 			"skin",
 			{
 			[LIGHT] = 36500,
@@ -3983,6 +3881,148 @@ namespace thermal {
 		},
 	};
 
+	std::vector<std::string> cpu_sensors_purwa = {
+		"cpu-0-0-1-thermal",
+		"cpu-0-1-1-thermal",
+		"cpu-0-2-1-thermal",
+		"cpu-0-3-1-thermal",
+		"cpu-1-0-1-thermal",
+		"cpu-1-1-1-thermal",
+		"cpu-1-2-1-thermal",
+		"cpu-1-3-1-thermal",
+	};
+
+	std::vector<struct target_therm_cfg> purwa_common = {
+		{
+			TemperatureType::CPU,
+			cpu_sensors_purwa,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss-0-thermal" },
+			"GPU0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss-1-thermal" },
+			"GPU1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss-2-thermal" },
+			"GPU2",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss-3-thermal" },
+			"GPU3",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsp-0-thermal" },
+			"nsp0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsp-1-thermal" },
+			"nsp1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsp-2-thermal" },
+			"nsp2",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsp-3-thermal" },
+			"nsp3",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg> purwa_specific = {
+		{
+			TemperatureType::BCL_CURRENT,
+			{ "smb2360_0-ibat-lvl0" },
+			"ibat",
+			{
+			[SEVERE] = 13500,
+			[SHUTDOWN] = 15000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::SKIN,
+			{ "sys-therm-2" },
+			"skin",
+			{
+			[LIGHT] = 48000,
+			[MODERATE] = 49000,
+			[SEVERE] = 50000,
+			[CRITICAL] = 60000,
+			[EMERGENCY] = 61000,
+			[SHUTDOWN] = 90000,
+			},
+			true,
+			true,
+		},
+	};
+
 	std::vector<std::string> cpu_sensors_vienna = {
 		"cpu-0-0-0",
 		"cpu-0-0-1",
@@ -4380,18 +4420,26 @@ namespace thermal {
 	std::vector<struct target_therm_cfg>  chora_specific = {
 		{
 			TemperatureType::SKIN,
-			{ "sys-therm-0" },
+			{ "sys-therm-3" },
 			"skin",
 			{
-			[LIGHT] = 48000,
-			[MODERATE] = 49000,
-			[SEVERE] = 50000,
-			[CRITICAL] = 60000,
-			[EMERGENCY] = 61000,
+			[LIGHT] = 43000,
+			[MODERATE] = 44000,
+			[SEVERE] = 46000,
+			[CRITICAL] = 55000,
+			[EMERGENCY] = 56000,
 			[SHUTDOWN] = 90000,
 			},
 			true,
 			true,
+			true,
+			{ "sys-therm-3" },
+			{ 0.77 },
+			{ "sys-therm-3" },
+			40000,
+			38000,
+			7230,
+			5000,
 		},
 		{
 			TemperatureType::BCL_CURRENT,
@@ -4503,6 +4551,255 @@ namespace thermal {
 		},
 	};
 
+	std::vector<std::string> cpu_sensors_pikachu = {
+		"cpu-0",
+		"cpu-1",
+		"cpu-0",
+		"cpu-1",
+	};
+
+	std::vector<struct target_therm_cfg> pikachu_common = {
+		{
+			TemperatureType::CPU,
+			cpu_sensors_pikachu,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpu-0" },
+			"GPU0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpu-1" },
+			"GPU1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nspvxu-0" },
+			"nsp0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nspvxu-1" },
+			"nsp1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nspmxu" },
+			"nsp2",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg>  pikachu_specific = {
+		{
+			TemperatureType::SKIN,
+			{ "sys-therm-1" },
+			"skin",
+			{
+			[LIGHT] = 48000,
+			[MODERATE] = 49000,
+			[SEVERE] = 50000,
+			[CRITICAL] = 60000,
+			[EMERGENCY] = 61000,
+			[SHUTDOWN] = 90000,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<std::string> cpu_sensors_shikra = {
+		"cpu-0-0",
+		"cpu-0-1",
+		"cpu-0-2",
+		"cpu-1-0",
+	};
+
+	std::vector<struct target_therm_cfg> shikra_common = {
+		{
+			TemperatureType::CPU,
+			cpu_sensors_shikra,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss" },
+			"GPU0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsp" },
+			"nsp0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg>  shikra_specific = {
+		{
+			TemperatureType::SKIN,
+			{ "sys-therm-2" },
+			"skin",
+			{
+			[LIGHT] = 48000,
+			[MODERATE] = 49000,
+			[SEVERE] = 50000,
+			[CRITICAL] = 60000,
+			[EMERGENCY] = 61000,
+			[SHUTDOWN] = 90000,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<std::string> cpu_sensors_seraph = {
+		"cpu-0-0",
+		"cpu-0-1",
+		"cpu-0-0",
+		"cpu-0-1",
+		"cpu-1-0",
+	};
+
+	std::vector<struct target_therm_cfg> seraph_common = {
+		{
+			TemperatureType::CPU,
+			cpu_sensors_seraph,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpu-0" },
+			"GPU0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpu-1" },
+			"GPU1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nspvxu-0" },
+			"nsp0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nspvxu-1" },
+			"nsp1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nspmxu" },
+			"nsp2",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg>  seraph_specific = {
+		{
+			TemperatureType::SKIN,
+			{ "sys-therm-1" },
+			"skin",
+			{
+			[LIGHT] = 55000,
+			[MODERATE] = 58000,
+			[SEVERE] = 60000,
+			[CRITICAL] = 65000,
+			[EMERGENCY] = 90000,
+			[SHUTDOWN] = 95000,
+			},
+			true,
+			true,
+		},
+	};
 
 	std::vector<std::string> cpu_sensors_bourtzi = {
 		"cpu-0-0",
@@ -4590,6 +4887,83 @@ namespace thermal {
 		},
 	};
 
+	std::vector<std::string> cpu_sensors_ravelin =
+	{
+		"cpu-0-0",
+		"cpu-0-1",
+		"cpu-0-2",
+		"cpu-0-3",
+		"cpu-0-4",
+		"cpu-0-5",
+		"cpu-1-0",
+		"cpu-1-2",
+	};
+
+	std::vector<struct target_therm_cfg>  ravelin_common = {
+		{
+			TemperatureType::CPU,
+			cpu_sensors_ravelin,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss" },
+			"GPU",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::SKIN,
+			{ "sys-therm-1" },
+			"skin",
+			{
+			[LIGHT] = 50000,
+			[MODERATE] = 52000,
+			[SEVERE] = 55000,
+			[CRITICAL] = 60000,
+			[EMERGENCY] = 65000,
+			[SHUTDOWN] = 95000,
+			},
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg>  ravelin_specific_qrd = {
+		{
+			TemperatureType::BCL_CURRENT,
+			{ "pmi632-ibat-lvl0" },
+			"ibat",
+			{
+			[SEVERE] = 6000,
+			[SHUTDOWN] = 7500,
+			},
+			true,
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg>  ravelin_specific_idp = {
+		{
+			TemperatureType::BCL_CURRENT,
+			{ "pm7250b-ibat-lvl0" },
+			"ibat",
+			{
+			[SEVERE] = 6000,
+			[SHUTDOWN] = 7500,
+			},
+			true,
+			true,
+		},
+	};
+
 	const std::unordered_map<int, std::vector<struct target_therm_cfg>>
 		msm_soc_map = {
 		{417, sensor_cfg_bengal}, // bengal
@@ -4604,6 +4978,8 @@ namespace thermal {
 		{584, sensor_cfg_khaje},  //khajeXR
 		{585, sensor_cfg_khaje},  //khajeG
 		{586, sensor_cfg_khaje},  //khajeIOT
+		{473, sensor_cfg_scuba},
+		{474, sensor_cfg_scuba},
 		{394, sensor_cfg_trinket},
 		{467, sensor_cfg_trinket},
 		{468, sensor_cfg_trinket},
@@ -4685,15 +5061,6 @@ namespace thermal {
 		{380, sensor_cfg_talos_common},
 		{384, sensor_cfg_talos_common},
 		{405, sensor_cfg_sa8195_common},
-		{568, ravelin_common}, //Clarence Mobile
-		{581, ravelin_common}, //Clarence IOT
-		{582, ravelin_common}, //Clarence IOT without modem
-		{653, ravelin_common}, //Clarence Gaming
-		{654, ravelin_common}, //Clarence Gaming
-		{602, ravelin_common}, //Clarence APQ
-		{734, ravelin_common}, //Clarence QMB
-		{774, ravelin_common}, //Clarence Industrial IOT
-		{773, ravelin_common}, //Clarence Industrial IOT without modem
 		{681, tuna_common}, //Bonito
 		{655, tuna_common}, //Bonito
 		{694, tuna_common}, //Bonito
@@ -4714,8 +5081,6 @@ namespace thermal {
 		{658, volcano_specific}, //milos IOT
 		{549, anorak_common},
 		{649, anorak_common}, // Halliday Pro
-		{672, seraph_common}, //Balsam-SAR1250P
-		{673, seraph_common}, //Balsam-SAR2230P
 		{525, neo_common},
 		{554, neo_common},
 		{579, neo_common},
@@ -4732,12 +5097,29 @@ namespace thermal {
 		{685, alor_common}, // Molokai
 		{727, alor_common}, // Molokai APQ
 		{555, hamoa_common}, // Hamoa
+		{635, purwa_common}, // Purwa
 		{724, chora_common}, // Skyros
 		{744, chora_common}, //APQ Skyros
 		{733, malabar_common}, //Aldabara
 		{757, malabar_common}, //APQ Aldabara
+		{736, pikachu_common}, //Bonsai
+		{737, pikachu_common}, //Bonsai L
+		{756, shikra_common}, //CQ2390M
+		{758, shikra_common}, //CQ2390S
+		{759, shikra_common}, //IQ2390S
+		{672, seraph_common}, //Balsam-SAR1250P
+		{673, seraph_common}, //Balsam-SAR2230P
 		{776, bourtzi_common}, //Poros-SM4875
 		{777, bourtzi_common}, //Poros-SM4875P
+		{568, ravelin_common}, //Clarence Mobile
+		{581, ravelin_common}, //Clarence IOT
+		{582, ravelin_common}, //Clarence IOT without modem
+		{653, ravelin_common}, //Clarence Gaming
+		{654, ravelin_common}, //Clarence Gaming
+		{602, ravelin_common}, //Clarence APQ
+		{734, ravelin_common}, //Clarence QMB
+		{774, ravelin_common}, //Clarence Industrial IOT
+		{773, ravelin_common}, //Clarence Industrial IOT without modem
 	};
 
 	const std::unordered_map<int, std::vector<struct target_therm_cfg>>
@@ -4805,8 +5187,6 @@ namespace thermal {
 		{640, volcano_specific}, //milos6
 		{549, anorak_specific},
 		{649, anorak_specific}, // Halliday Pro
-		{672, seraph_specific}, //Balsam-SAR1250P
-		{673, seraph_specific}, //Balsam-SAR2230P
 		{608, crow_specific}, //crow
 		{644, crow_specific}, //crow
 		{660, canoe_specific}, //Canoe
@@ -4820,10 +5200,18 @@ namespace thermal {
 		{685, alor_specific}, //Molokai
 		{727, alor_specific}, //Molokai APQ
 		{555, hamoa_specific}, // Hamoa
+		{635, purwa_specific}, // Purwa
 		{724, chora_specific}, // Skyros
 		{744, chora_specific}, //APQ Skyros
 		{733, malabar_specific}, // Aldabra
 		{757, malabar_specific}, //APQ Aldabra
+		{736, pikachu_specific}, //Bonsai
+		{737, pikachu_specific}, //Bonsai L
+		{756, shikra_specific}, //CQ2390M
+		{758, shikra_specific}, //CQ2390S
+		{759, shikra_specific}, //IQ2390S
+		{672, seraph_specific}, //Balsam-SAR1250P
+		{673, seraph_specific}, //Balsam-SAR2230P
 		{776, bourtzi_specific}, //Poros-SM4875
 		{777, bourtzi_specific}, //Poros-SM4875P
 	};
