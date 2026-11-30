@@ -3010,97 +3010,6 @@ namespace thermal {
 		},
 	};
 
-	std::vector<std::string> cpu_sensors_seraph = {
-		"cpu-0-0",
-		"cpu-0-1",
-		"cpu-1-0",
-		"cpu-1-1",
-		"cpu-0-0",
-		"cpu-0-1",
-		"cpu-1-0",
-		"cpu-1-1",
-	};
-
-	std::vector<struct target_therm_cfg> seraph_common = {
-		{
-			TemperatureType::CPU,
-			cpu_sensors_seraph,
-			"",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::GPU,
-			{ "gpu-0" },
-			"GPU0",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::GPU,
-			{ "gpu-1" },
-			"GPU1",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
-			{ "nspvxu-0" },
-			"nsp0",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
-			{ "nspvxu-1" },
-			"nsp1",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
-			{ "nspmxu" },
-			"nsp2",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-	};
-
-	std::vector<struct target_therm_cfg>  seraph_specific = {
-		{
-			TemperatureType::SKIN,
-			{ "sys-therm-1" },
-			"skin",
-			{
-			[LIGHT] = 36500,
-			[MODERATE] = 40000,
-			[SEVERE] = 60000,
-			[CRITICAL] = 65000,
-			[EMERGENCY] = 70000,
-			[SHUTDOWN] = 95000,
-			},
-			true,
-		},
-	};
-
 	std::vector<std::string> cpu_sensors_volcano = {
 		"cpu-0-0-0",
 		"cpu-0-1-0",
@@ -4714,8 +4623,6 @@ namespace thermal {
 		{658, volcano_specific}, //milos IOT
 		{549, anorak_common},
 		{649, anorak_common}, // Halliday Pro
-		{672, seraph_common}, //Balsam-SAR1250P
-		{673, seraph_common}, //Balsam-SAR2230P
 		{525, neo_common},
 		{554, neo_common},
 		{579, neo_common},
@@ -4805,8 +4712,6 @@ namespace thermal {
 		{640, volcano_specific}, //milos6
 		{549, anorak_specific},
 		{649, anorak_specific}, // Halliday Pro
-		{672, seraph_specific}, //Balsam-SAR1250P
-		{673, seraph_specific}, //Balsam-SAR2230P
 		{608, crow_specific}, //crow
 		{644, crow_specific}, //crow
 		{660, canoe_specific}, //Canoe
