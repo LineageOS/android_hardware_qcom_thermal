@@ -39,6 +39,7 @@ SPDX-License-Identifier: BSD-3-Clause-Clear */
 #include <dirent.h>
 #include <unordered_map>
 #include <fstream>
+#include <sys/stat.h>
 #include <sys/time.h>
 
 #include <android-base/logging.h>
@@ -259,6 +260,18 @@ static int get_tzn(std::string sensor_name)
 	return found;
 }
 
+static bool isTripHystWritable(int tzn)
+{
+	char file_name[MAX_PATH];
+	struct stat st;
+
+	snprintf(file_name, sizeof(file_name), HYST_FILE_FORMAT, tzn);
+	if (stat(file_name, &st))
+		return false;
+
+	return st.st_mode & S_IWUSR;
+}
+
 int ThermalCommon::initialize_sensor(struct target_therm_cfg& cfg, int sens_idx)
 {
 	struct therm_sensor sensor;
@@ -310,7 +323,12 @@ int ThermalCommon::initialize_sensor(struct target_therm_cfg& cfg, int sens_idx)
 
 	sensor.sensor_name = cfg.sensor_list[sens_idx];
 	sensor.positiveThresh = cfg.positive_thresh_ramp;
-	sensor.no_trip_set = cfg.no_trip_set;
+	/*
+	 * Without the HAL programming the trips, a sensor whose zone isn't
+	 * polled gets no further updates once its last trip clears, which
+	 * leaves its severity stuck above the hysteresis.
+	 */
+	sensor.no_trip_set = cfg.no_trip_set && !isTripHystWritable(sensor.tzn);
 	sensor.lastThrottleStatus = sensor.t.throttlingStatus =
 		ThrottlingSeverity::NONE;
 	sensor.thresh.type = sensor.t.type = cfg.type;
@@ -712,14 +730,11 @@ void ThermalCommon::initThreshold(struct therm_sensor& sensor)
 		else
 			hyst_temp = hysteresis * sensor.mulFactor;
 
-	/* trip_point_x_hyst is no more writable,disable it until it properly handle it */
-#if 0
 		LOG(DEBUG) << "Sensor: " << sensor.t.name << " hysteresis:"
 			<< hyst_temp << std::endl;
 		snprintf(file_name, sizeof(file_name), HYST_FILE_FORMAT,
 				sensor.tzn);
 		writeToFile(std::string_view(file_name), std::to_string(hyst_temp));
-#endif
 	}
 
 	return;
